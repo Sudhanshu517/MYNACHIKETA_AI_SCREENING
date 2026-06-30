@@ -12,9 +12,26 @@ const app = express();
 
 // Security
 app.use(helmet());
+
+// CORS — allow local dev and the deployed Vercel frontend.
+// FRONTEND_URL can be a comma-separated list for multi-origin support.
+const allowedOrigins: string[] = [
+  'http://localhost:5173',
+  'http://localhost:4173', // vite preview
+  ...((process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean)),
+];
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin(origin, callback) {
+      // Allow requests with no Origin header (e.g. curl, Postman, server-to-server)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      return callback(new Error(`CORS: origin '${origin}' is not allowed`));
+    },
     credentials: true,
   })
 );
