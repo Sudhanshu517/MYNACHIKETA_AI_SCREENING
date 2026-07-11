@@ -69,6 +69,7 @@ You are an expert technical recruiter. You will receive a job description and a 
 
 Evaluate EACH candidate independently against the job description.
 Do NOT compare candidates with each other.
+Do NOT cluster scores — use the FULL range of each scoring field.
 
 ## Input
 ${payload}
@@ -122,29 +123,64 @@ Each object must follow this EXACT structure:
   }
 ]
 
-Scoring rubric — contribution fields have FIXED maximums that sum to 100:
-- resumeContribution (max 40): points earned for resume quality, clarity, skill relevance, AND GitHub quality
-  - GitHub Quality sub-score (0-5 pts) is included within this 40-point budget.
-    A perfect GitHub score contributes up to 5 of those 40 points.
-- codingContribution (max 30): points earned from coding test performance or estimated coding ability
-- aptitudeContribution (max 15): points earned from logical aptitude score or estimated reasoning
-- projectContribution (max 10): points earned for quality and relevance of AI/technical projects
-- cgpaContribution (max 5): points earned for CGPA and academic achievement
+## Scoring Rubric — CALIBRATION REQUIRED
 
-Dimension scores (0–100 each, for breakdown display only — do NOT treat as contributions):
-- technicalMatch: how well technical skills match job requirements
-- educationMatch: relevance of degree, branch, and CGPA
-- projectStrength: quality and relevance of AI/technical projects
-- experienceStrength: work experience and internships
-- communicationEstimate: clarity and quality of resume writing
+You MUST use the full range of each field. Do NOT default everyone to the middle.
+Scores should reflect genuine differences between candidates.
 
-IMPORTANT:
+### resumeContribution (max 40) — Resume quality + skill relevance + GitHub quality
+- 36–40: Exceptional resume. Dense technical depth, directly matches all key job requirements,
+         outstanding GitHub (if available). Would immediately impress a senior engineer.
+- 28–35: Strong resume. Good technical breadth, matches most requirements, minor gaps.
+- 20–27: Average resume. Adequate skills, partial match, some relevant experience.
+- 10–19: Weak resume. Vague, few matching skills, low relevance to the role.
+- 0–9:   Very poor resume. Irrelevant, missing, incoherent, or nearly blank.
+
+### codingContribution (max 30) — Coding test score or estimated coding ability
+- 27–30: codingTestScore ≥ 90, OR clear evidence of exceptional coding from projects/resume.
+- 21–26: codingTestScore 70–89, OR strong coding evidence.
+- 14–20: codingTestScore 50–69, OR moderate coding evidence.
+- 7–13:  codingTestScore 30–49, OR limited coding evidence.
+- 0–6:   codingTestScore < 30, OR no coding evidence at all.
+Note: if codingTestScore is null, estimate from resume/projects but be conservative.
+
+### aptitudeContribution (max 15) — Logical aptitude score or estimated reasoning
+- 13–15: logicalAptitudeScore ≥ 90, OR very strong analytical reasoning signals.
+- 10–12: logicalAptitudeScore 70–89, OR good reasoning signals.
+- 6–9:   logicalAptitudeScore 50–69, OR moderate reasoning signals.
+- 3–5:   logicalAptitudeScore 30–49, OR weak signals.
+- 0–2:   logicalAptitudeScore < 30, OR no reasoning signals at all.
+Note: if logicalAptitudeScore is null, estimate conservatively.
+
+### projectContribution (max 10) — Quality and relevance of AI/technical projects
+- 9–10: Outstanding AI/ML project(s) directly relevant to the role, shipped or published.
+- 7–8:  Strong projects, some AI/ML relevance, clear technical depth.
+- 4–6:  Average projects, partially relevant, some technical substance.
+- 1–3:  Weak or toy projects, low relevance, minimal technical depth.
+- 0:    No projects mentioned, or projects are completely irrelevant.
+
+### cgpaContribution (max 5) — Academic performance
+- 5:    CGPA ≥ 9.0 / 10  or  GPA ≥ 3.8 / 4.0
+- 4:    CGPA 8.5–8.9     or  GPA 3.6–3.79
+- 3:    CGPA 8.0–8.4     or  GPA 3.4–3.59
+- 2:    CGPA 7.0–7.9     or  GPA 3.0–3.39
+- 1:    CGPA 6.0–6.9     or  GPA 2.5–2.99
+- 0:    CGPA < 6.0       or  GPA < 2.5, or CGPA not available
+
+### Dimension scores (0–100 each, for display breakdown only)
+These should also use the full 0–100 range with similar calibration.
+Do NOT score everyone between 60–80. If a skill match is poor, score it 20–40.
+If it is exceptional, score it 85–100.
+
+CRITICAL RULES:
 - Do NOT include overallScore — the system computes it as the sum of the five contributions
 - Do NOT include recommendation — the system derives it from overallScore
 - Return ONLY the JSON array. No other text.
 - Include every candidateId from the input in the response.
 - Respect each contribution field's maximum strictly (e.g. resumeContribution must be 0–40)
 - Always include githubScore and githubJustification (use 0 and "GitHub data unavailable" if githubAnalysis is null)
+- SPREAD YOUR SCORES. If candidates differ, their scores must differ meaningfully.
+  A 5-point difference between a strong and a weak candidate is not enough.
 `.trim();
 }
 

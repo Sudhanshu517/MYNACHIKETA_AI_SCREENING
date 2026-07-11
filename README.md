@@ -1,4 +1,4 @@
-# MY_NACHIKETA
+# ScreenWise AI
 
 An AI-powered candidate screening platform that automates resume evaluation using Gemini AI.
 
@@ -21,7 +21,7 @@ An AI-powered candidate screening platform that automates resume evaluation usin
 ## Project Structure
 
 ```
-MY_NACHIKETA/
+ScreenWise AI/
 ├── frontend/          React + Vite frontend
 ├── backend/           Express + TypeScript API
 ├── README.md
@@ -57,7 +57,7 @@ cp .env.example .env
 **backend/.env**
 ```env
 PORT=5000
-MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/my_nachiketa
+MONGODB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/screenwise_ai
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-1.5-flash
 ```

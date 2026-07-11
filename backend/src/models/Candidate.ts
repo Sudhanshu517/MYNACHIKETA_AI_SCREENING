@@ -14,7 +14,7 @@ export interface ICandidate extends Document {
   resumeText: string;
   resumeStatus: ResumeStatus;
   jobId: Schema.Types.ObjectId;
-  // Assessment scores from the MY_NACHIKETA dataset (test_la, test_code)
+  // Assessment scores from the ScreenWise AI dataset (test_la, test_code)
   logicalAptitudeScore: number | null;
   codingTestScore: number | null;
   createdAt: Date;

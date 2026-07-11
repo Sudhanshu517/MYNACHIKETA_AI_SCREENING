@@ -29,7 +29,7 @@ export function Sidebar() {
             <Zap className="w-5 h-5 text-primary-foreground" />
           </div>
           <div>
-            <p className="font-bold text-sm leading-tight">MY_NACHIKETA</p>
+            <p className="font-bold text-sm leading-tight">ScreenWise AI</p>
             <p className="text-xs text-muted-foreground leading-tight">AI Screening</p>
           </div>
         </Link>

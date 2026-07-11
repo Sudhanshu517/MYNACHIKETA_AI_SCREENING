@@ -1,5 +1,5 @@
 // ============================================================
-// Shared TypeScript types for MY_NACHIKETA backend
+// Shared TypeScript types for ScreenWise AI backend
 // ============================================================
 
 export interface CandidateRow {

@@ -50,6 +50,8 @@ async function downloadAndPrepareCandidate(
 
       if (resumeText.length > 0) {
         console.log(`[Process] ✓ Resume parsed for ${candidate.name} — ${resumeText.length} chars`);
+        // ── Audit Step 1: log first 200 chars of every resume ──────────────
+        console.log(`[Process]   Resume preview: "${resumeText.slice(0, 200).replace(/\n/g, ' ')}"`);
       } else {
         console.warn(`[Process] ⚠ Resume downloaded but 0 chars extracted for ${candidate.name} (image-based?)`);
       }
@@ -331,6 +333,21 @@ export async function startProcessing(jobId: string): Promise<void> {
         console.log(`\n[Process] ═══ ${batchLabel} started ═══`);
         console.log(`[Process] Candidates in batch: ${batch.map((c) => c.name).join(', ')}`);
 
+        // ── Audit Step 6: log what Gemini receives for each candidate ─────────
+        for (const c of batch) {
+          console.log(`[Process][Audit] ── ${c.name} ──────────────────────`);
+          console.log(`[Process][Audit]   Resume length  : ${c.resumeText.length} chars`);
+          console.log(`[Process][Audit]   Resume preview : "${c.resumeText.slice(0, 200).replace(/\n/g, ' ')}"`);
+          console.log(`[Process][Audit]   CGPA           : ${c.cgpa}`);
+          console.log(`[Process][Audit]   Coding score   : ${c.codingTestScore ?? 'null (not tested)'}`);
+          console.log(`[Process][Audit]   Aptitude score : ${c.logicalAptitudeScore ?? 'null (not tested)'}`);
+          console.log(`[Process][Audit]   Best AI project: ${c.bestAiProject || '(none)'}`);
+          console.log(`[Process][Audit]   GitHub status  : ${c.githubStatus}`);
+          if (c.githubAnalysis) {
+            console.log(`[Process][Audit]   GitHub repos   : ${c.githubAnalysis.publicRepos} | AI/ML: ${c.githubAnalysis.aiMlRepoCount} | Stars: ${c.githubAnalysis.totalStars}`);
+          }
+        }
+
         const { Types } = await import('mongoose');
         let evaluations;
 
@@ -352,6 +369,17 @@ export async function startProcessing(jobId: string): Promise<void> {
         }
 
         // ── Phase 4: Save evaluations by candidateId (not array index) ────────
+        // ── Audit Step 7: log raw Gemini response contributions ───────────────
+        console.log(`[Process][Audit] Gemini raw contributions for ${batchLabel}:`);
+        for (const ev of evaluations) {
+          const matched = batch.find((c) => c.candidateId === ev.candidateId);
+          const name = matched?.name ?? ev.candidateId;
+          const total = ev.resumeContribution + ev.codingContribution + ev.aptitudeContribution + ev.projectContribution + ev.cgpaContribution;
+          console.log(
+            `[Process][Audit]   ${name}: resume=${ev.resumeContribution} coding=${ev.codingContribution} aptitude=${ev.aptitudeContribution} project=${ev.projectContribution} cgpa=${ev.cgpaContribution} → sum=${total}`
+          );
+        }
+
         let batchSaved = 0;
         let batchFailed = 0;
 

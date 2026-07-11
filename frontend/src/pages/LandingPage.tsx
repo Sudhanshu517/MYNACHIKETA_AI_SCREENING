@@ -62,7 +62,7 @@ export function LandingPage() {
           Hire faster.
         </h1>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-          MY_NACHIKETA automates technical resume screening using Gemini AI. Upload a CSV,
+          ScreenWise AI automates technical resume screening using Gemini AI. Upload a CSV,
           define the role, and get every candidate evaluated and ranked in minutes.
         </p>
         <div className="flex items-center justify-center gap-4">

@@ -96,7 +96,7 @@ export function validateGitHubProfileUrl(url: string): {
 function createGitHubClient(): AxiosInstance {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
-    'User-Agent': 'MY_NACHIKETA-Bot/1.0',
+    'User-Agent': 'ScreenWise-Bot/1.0',
     'X-GitHub-Api-Version': '2022-11-28',
   };
 

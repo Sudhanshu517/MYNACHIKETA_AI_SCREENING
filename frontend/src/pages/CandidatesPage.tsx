@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ChevronLeft, ChevronRight, Users, ChevronDown } from 'lucide-react';
 import { useJobs } from '../hooks/useJobs';
@@ -35,23 +35,36 @@ export function CandidatesPage() {
   const { jobs, loading: jobsLoading } = useJobs();
 
   const [selectedJobId, setSelectedJobId] = useState('');
-  const [search, setSearch] = useState('');
+  // searchInput drives the visible text box immediately (no lag while typing)
+  const [searchInput, setSearchInput] = useState('');
+  // debouncedSearch is what actually goes to the API — updated 300ms after typing stops
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [recommendation, setRecommendation] = useState('');
   const [minScore, setMinScore] = useState('');
   const [page, setPage] = useState(1);
 
+  // Debounce: update debouncedSearch 300ms after the user stops typing
+  const debounceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  function handleSearchChange(value: string) {
+    setSearchInput(value);
+    if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => {
+      setDebouncedSearch(value);
+      setPage(1);
+    }, 300);
+  }
+
   const { result, loading } = useCandidates({
     jobId: selectedJobId,
-    search: search || undefined,
+    search: debouncedSearch || undefined,
     recommendation: recommendation || undefined,
     minScore: minScore ? parseInt(minScore) : undefined,
     page,
     limit: 10,
   });
 
-  function handleFilter(update: Partial<{ search: string; recommendation: string; minScore: string }>) {
+  function handleFilter(update: Partial<{ recommendation: string; minScore: string }>) {
     setPage(1);
-    if ('search' in update) setSearch(update.search ?? '');
     if ('recommendation' in update) setRecommendation(update.recommendation ?? '');
     if ('minScore' in update) setMinScore(update.minScore ?? '');
   }
@@ -91,8 +104,8 @@ export function CandidatesPage() {
             id="candidate-search"
             type="text"
             placeholder="Search name, email, college..."
-            value={search}
-            onChange={(e) => handleFilter({ search: e.target.value })}
+            value={searchInput}
+            onChange={(e) => handleSearchChange(e.target.value)}
             className="w-full bg-secondary border border-border rounded-lg pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground"
           />
         </div>

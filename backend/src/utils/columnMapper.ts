@@ -2,7 +2,7 @@
 // Normalises raw CSV/XLSX row headers into the internal camelCase field names.
 // Handles:
 //   • The application's own camelCase convention  (bestAiProject, resumeLink …)
-//   • The actual MY_NACHIKETA dataset columns      (best_ai_project, resume, test_la, test_code …)
+//   • The actual ScreenWise AI dataset columns      (best_ai_project, resume, test_la, test_code …)
 //   • Case-insensitive matching and extra whitespace
 // Columns not listed in the map (s_no …) are silently dropped.
 

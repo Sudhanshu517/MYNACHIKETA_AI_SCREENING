@@ -71,7 +71,7 @@ export interface Candidate {
   resumeStatus: 'pending' | 'downloaded' | 'failed' | 'parsed';
   jobId: string;
   createdAt: string;
-  // Assessment scores from the MY_NACHIKETA dataset (null if not in the imported file)
+  // Assessment scores from the ScreenWise AI dataset (null if not in the imported file)
   logicalAptitudeScore: number | null;
   codingTestScore: number | null;
 }
