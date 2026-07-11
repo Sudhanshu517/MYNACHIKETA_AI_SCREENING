@@ -13,9 +13,9 @@ An AI-powered candidate screening platform that automates resume evaluation usin
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS, React Router |
-| Backend | Node.js, Express, TypeScript |
-| Database | MongoDB Atlas + Mongoose |
+| Frontend | React 19, Vite, Tailwind CSS |
+| Backend | Node.js, Express |
+| Database | MongoDB Atlas |
 | AI | Google Gemini AI |
 
 ## Project Structure
@@ -23,7 +23,7 @@ An AI-powered candidate screening platform that automates resume evaluation usin
 ```
 ScreenWise AI/
 ├── frontend/          React + Vite frontend
-├── backend/           Express + TypeScript API
+├── backend/           Express
 ├── README.md
 └── .env.example
 ```
