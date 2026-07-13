@@ -142,18 +142,9 @@ Each candidate is evaluated against the job description on 6 dimensions:
 
 Recommendations: `Strongly Recommended`, `Recommended`, `Maybe`, `Not Recommended`
 
-## Performance
-
-- Resumes processed with max **3 concurrent workers**
-- Failed downloads retried once automatically
-- Individual failures don't stop the batch
-- Processing status polled in real-time from the UI
-
 ## Security
 
-- Helmet for HTTP security headers
 - CORS configured for frontend origin
-- Rate limiting: 100 req/15min per IP
 - Input validated with Zod
 - No secrets in code
 
